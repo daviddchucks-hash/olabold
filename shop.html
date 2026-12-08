@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | BOLD</title>
+<meta name="description" content="Browse BOLD native menswear, jalabia, coveralls and other African fashion.">
+<meta name="theme-color" content="#15171A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOLD">
+<meta property="og:title" content="Shop | BOLD">
+<meta property="og:description" content="Browse BOLD native menswear, jalabia, coveralls and other African fashion.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-site-header></div>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Shop</h1><p>Search, filter and sort the BOLD collection.</p></div></section>
+<section class="section"><div class="wrap">
+<div class="toolbar"><div><label class="visually-hidden" for="search">Search products</label><input class="control" id="search" type="search" placeholder="Search products" data-search></div>
+<div><label class="visually-hidden" for="sort">Sort products</label><select class="control" id="sort" data-sort><option value="featured">Featured first</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name</option></select></div></div>
+<div class="chips" data-chips role="group" aria-label="Categories"></div>
+<p class="result-count" data-count aria-live="polite"></p>
+<div class="product-grid" data-catalogue></div>
+</div></section>
+</main>
+<div data-site-footer></div>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/products.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

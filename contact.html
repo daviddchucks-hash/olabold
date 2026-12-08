@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact BOLD</title>
 <meta name="description" content="Contact BOLD by WhatsApp, phone, email or the contact form.">
-<meta name="theme-color" content="#15171A">
+<meta name="theme-color" content="#140D09">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BOLD">
 <meta property="og:title" content="Contact BOLD">
@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
@@ -22,11 +22,41 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div data-site-header></div>
 <main id="main">
-<section class="page-head"><div class="wrap"><h1>Contact</h1><p>Reach BOLD your way.</p></div></section>
-<section class="section"><div class="wrap split"><div><h2>Get in touch</h2>
-<ul class="contact-list"><li><a href="#" data-whatsapp>Chat on WhatsApp</a></li><li>Phone: <a href="#" data-tel><span data-config="phone"></span></a></li><li>Email: <a href="#" data-mailto><span data-config="email"></span></a></li></ul>
-<p>Visit us: see the <a href="locations.html">locations page</a>.</p><p class="placeholder-note">Contact details are placeholders until you edit assets/js/config.js.</p></div>
-<div><form data-form="contact" novalidate><div class="form-grid"><div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name"></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div><div class="field"><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div><div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required ></div></div><div class="field"><label for="message">Message</label><textarea id="message" name="message" required ></textarea></div><button class="button" type="submit">Review my message</button><p class="form-note">Demo form: your details are checked and saved in this browser only. They are not sent to BOLD.</p></form></div></div></section>
+<section class="page-head">
+<div class="wrap" data-reveal>
+<p class="kicker">Concierge</p>
+<h1>Contact</h1>
+<p>Reach BOLD directly for styling advice, custom tailoring or order enquiries.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap split" style="align-items:start">
+<div class="contact-panel" data-reveal>
+<p class="kicker" style="color:var(--gold-champagne)">Direct Lines</p>
+<h2>Get in touch</h2>
+<ul class="contact-list">
+<li><a href="#" data-whatsapp>Chat on WhatsApp</a></li>
+<li>Phone: <a href="#" data-tel><span data-config="phone"></span></a></li>
+<li>Email: <a href="#" data-mailto><span data-config="email"></span></a></li>
+</ul>
+<p>Visit us: see the <a href="locations.html" style="color:var(--gold-champagne)">locations page</a>.</p>
+<p class="placeholder-note" style="background:rgba(250,246,238,0.08);color:var(--ivory-muted);border-color:rgba(223,195,140,0.35)">Contact details are placeholders until you edit assets/js/config.js.</p>
+</div>
+<div>
+<form data-form="contact" novalidate>
+<div class="form-grid">
+<div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required></div>
+</div>
+<div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+<button class="button button--gold" type="submit">Review my message</button>
+<p class="form-note" style="margin-top:1rem">Demo form: your details are checked and saved in this browser only. They are not sent to BOLD.</p>
+</form>
+</div>
+</div>
+</section>
 </main>
 <div data-site-footer></div>
 <script src="assets/js/config.js" defer></script>

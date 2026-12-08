@@ -7,42 +7,67 @@ window.BOLD_CATEGORIES = [
 
 window.BOLD_PRODUCTS = [
   {
-    id: "sample-native-set",
-    name: "Sample Native Set",
+    id: "zaria-senator-set",
+    name: "Zaria Embroidered Senator Set",
     category: "native-mens-wear",
-    price: null,
-    description: "Replace this with your own product description.",
-    sizes: ["S", "M", "L", "XL"],
-    colours: [{ name: "Black", hex: "#15171A" }, { name: "Silver", hex: "#B9BDC2" }],
+    price: 165000,
+    description: "Two-piece tailored native senatorial suit in fine dark chocolate wool-blend, finished with hand-guided geometric metallic gold placket embroidery.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colours: [
+      { name: "Espresso", hex: "#2C1B14" },
+      { name: "Champagne Gold", hex: "#C69F59" }
+    ],
     availability: "in-stock",
     fulfilment: "ready-made",
-    images: ["assets/images/sample-native-set.jpg"],
+    images: ["src/assets/images/product_native_set_1796765896749.jpg"],
     featured: true
   },
   {
-    id: "sample-jalabia",
-    name: "Sample Jalabia",
+    id: "sokoto-ivory-jalabia",
+    name: "Sokoto Hand-Trimmed Jalabia",
     category: "jalabia",
-    price: null,
-    description: "Replace this with your own product description.",
+    price: 128000,
+    description: "Flowing warm ivory cotton-linen jalabia cut with generous movement and accented with antique bronze and champagne gold collar and cuff embroidery.",
     sizes: ["M", "L", "XL", "XXL"],
-    colours: [{ name: "Ivory", hex: "#F6F2EA" }, { name: "Indigo", hex: "#243B55" }],
+    colours: [
+      { name: "Warm Ivory", hex: "#FAF6EE" },
+      { name: "Warm Bronze", hex: "#8A6238" }
+    ],
     availability: "made-to-order",
     fulfilment: "made-to-order",
-    images: ["assets/images/sample-jalabia.jpg"],
+    images: ["src/assets/images/product_jalabia_1796765896917.jpg"],
     featured: true
   },
   {
-    id: "sample-coverall",
-    name: "Sample Coverall",
+    id: "kano-twill-coverall",
+    name: "Kano Tailored Twill Coverall",
     category: "coverall",
-    price: null,
-    description: "Replace this with your own product description.",
-    sizes: ["M", "L", "XL"],
-    colours: [{ name: "Charcoal", hex: "#2A2D31" }],
+    price: 142000,
+    description: "Architectural menswear coverall crafted in structured roasted espresso cotton twill, complete with antique brass hardware and a sculpted waist belt.",
+    sizes: ["S", "M", "L", "XL"],
+    colours: [
+      { name: "Roasted Espresso", hex: "#3A251B" },
+      { name: "Caramel", hex: "#9C6B3B" }
+    ],
     availability: "in-stock",
     fulfilment: "ready-made",
-    images: ["assets/images/sample-coverall.jpg"],
-    featured: false
+    images: ["src/assets/images/product_coverall_1796765897509.jpg"],
+    featured: true
+  },
+  {
+    id: "abeokuta-woven-jacket",
+    name: "Abeokuta Woven Tailored Jacket",
+    category: "other-african-fashion",
+    price: 215000,
+    description: "Structured heritage-weave tailored jacket combining caramel and dark chocolate motifs with hand-piped espresso lapels and gold frog clasp detailing.",
+    sizes: ["M", "L", "XL"],
+    colours: [
+      { name: "Caramel Gold", hex: "#9C6B3B" },
+      { name: "Dark Chocolate", hex: "#261710" }
+    ],
+    availability: "made-to-order",
+    fulfilment: "made-to-order",
+    images: ["src/assets/images/brand_atelier_craft_1796765895476.jpg"],
+    featured: true
   }
 ];

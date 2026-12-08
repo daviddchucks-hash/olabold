@@ -1,14 +1,17 @@
 (function () {
   const grid = document.querySelector("[data-catalogue]");
   if (!grid) return;
-  const { api, productCardHtml, categoryName } = window.Bold;
+  const { api, productCardHtml, categoryName, observeReveals } = window.Bold;
   const searchInput = document.querySelector("[data-search]");
   const sortSelect = document.querySelector("[data-sort]");
   const chipBar = document.querySelector("[data-chips]");
   const counter = document.querySelector("[data-count]");
-  const requested = new URLSearchParams(window.location.search).get("category");
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get("category");
+  const initialQuery = params.get("q") || "";
   const validCategory = window.BOLD_CATEGORIES.some((category) => category.id === requested);
-  const state = { products: [], category: validCategory ? requested : "all", query: "", sort: "featured" };
+  const state = { products: [], category: validCategory ? requested : "all", query: initialQuery, sort: "featured" };
+  if (initialQuery && searchInput) searchInput.value = initialQuery;
 
   function byPrice(direction) {
     return (first, second) => {
@@ -37,7 +40,7 @@
   }
 
   function renderChips() {
-    const options = [{ id: "all", name: "All" }].concat(window.BOLD_CATEGORIES);
+    const options = [{ id: "all", name: "All Pieces" }].concat(window.BOLD_CATEGORIES);
     chipBar.innerHTML = options
       .map((option) => '<button class="chip" type="button" data-category="' + option.id + '" aria-pressed="' + (option.id === state.category) + '">' + option.name + '</button>')
       .join("");
@@ -45,10 +48,11 @@
 
   function render() {
     const items = visibleProducts();
-    counter.textContent = items.length + (items.length === 1 ? " product" : " products");
+    counter.textContent = items.length + (items.length === 1 ? " piece" : " pieces");
     grid.innerHTML = items.length
       ? items.map((product) => productCardHtml(product)).join("")
-      : '<div class="empty-state"><h2>No products found</h2><p>Try a different search or category.</p><button class="button button--outline" type="button" data-reset>Clear filters</button></div>';
+      : '<div class="empty-state"><h2>No garments found</h2><p>Try another search term or category.</p><button class="button button--outline" type="button" data-reset>Clear filters</button></div>';
+    observeReveals(grid);
   }
 
   chipBar.addEventListener("click", (event) => {

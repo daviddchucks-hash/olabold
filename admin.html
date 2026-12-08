@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin demo | BOLD</title>
 <meta name="description" content="Frontend demonstration of the BOLD admin dashboard. No login and no server.">
-<meta name="theme-color" content="#15171A">
+<meta name="theme-color" content="#140D09">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BOLD">
 <meta property="og:title" content="Admin demo | BOLD">
@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
@@ -23,13 +23,48 @@
 <div data-site-header></div>
 <main id="main">
 <div class="demo-banner"><div class="wrap">Frontend demonstration only. There is no login and no server. Data stays in this browser and is not secure.</div></div>
-<section class="section" data-admin><div class="wrap">
+<section class="section" data-admin>
+<div class="wrap">
+<p class="kicker">Atelier Back-Office</p>
 <h1 class="page-title">Dashboard</h1>
-<div class="admin-tabs" role="group" aria-label="Dashboard sections"><button class="chip" type="button" data-tab="overview" aria-pressed="false">Overview</button><button class="chip" type="button" data-tab="products" aria-pressed="false">Products</button><button class="chip" type="button" data-tab="productEnquiries" aria-pressed="false">Order enquiries</button><button class="chip" type="button" data-tab="customOrders" aria-pressed="false">Custom orders</button><button class="chip" type="button" data-tab="appointments" aria-pressed="false">Appointments</button><button class="chip" type="button" data-tab="partnerships" aria-pressed="false">Partnerships</button><button class="chip" type="button" data-tab="customerEnquiries" aria-pressed="false">Customer enquiries</button></div>
+<div class="admin-tabs" role="group" aria-label="Dashboard sections">
+<button class="chip" type="button" data-tab="overview" aria-pressed="false">Overview</button>
+<button class="chip" type="button" data-tab="products" aria-pressed="false">Products</button>
+<button class="chip" type="button" data-tab="productEnquiries" aria-pressed="false">Order enquiries</button>
+<button class="chip" type="button" data-tab="customOrders" aria-pressed="false">Custom orders</button>
+<button class="chip" type="button" data-tab="appointments" aria-pressed="false">Appointments</button>
+<button class="chip" type="button" data-tab="partnerships" aria-pressed="false">Partnerships</button>
+<button class="chip" type="button" data-tab="customerEnquiries" aria-pressed="false">Customer enquiries</button>
+</div>
 <div data-panel="overview"><h2>Overview</h2><div class="stat-grid" data-stats></div></div>
-<div data-panel="products" hidden><form class="admin-form" data-product-form><h2 data-form-title>Add product</h2><div class="form-grid"><div class="field"><label for="name">Product name</label><input id="name" name="name" type="text" required ></div><div class="field"><label for="category">Category</label><select id="category" name="category" required></select></div><div class="field"><label for="price">Price in naira (optional)</label><input id="price" name="price" type="number" min="0" step="any"></div><div class="field"><label for="sizes">Sizes, separated by commas (optional)</label><input id="sizes" name="sizes" type="text" ></div><div class="field"><label for="colours">Colours as Name:#hex, separated by commas (optional)</label><input id="colours" name="colours" type="text" ></div><div class="field"><label for="availability">Availability</label><select id="availability" name="availability" required><option value="in-stock">In stock</option><option value="out-of-stock">Out of stock</option></select></div><div class="field"><label for="fulfilment">Ready-made or made to order</label><select id="fulfilment" name="fulfilment" required><option value="ready-made">Ready-made</option><option value="made-to-order">Made to order</option></select></div><div class="field"><label for="images">Image paths, separated by commas</label><input id="images" name="images" type="text" required ></div></div><div class="field"><label for="description">Description</label><textarea id="description" name="description" required ></textarea></div><label class="check"><input type="checkbox" id="featured" name="featured"><span>Feature on the homepage</span></label><div class="actions"><button class="button" type="submit">Save product</button><button class="button button--outline" type="button" data-cancel-edit hidden>Cancel edit</button></div></form><div class="actions"><button class="button button--outline" type="button" data-export>Copy catalogue data</button><button class="button button--outline" type="button" data-restore>Restore sample products</button></div><h2>Catalogue</h2><div data-product-table></div></div>
-<div data-panel="productEnquiries" hidden><h2>Order enquiries</h2><div data-records="productEnquiries"></div></div><div data-panel="customOrders" hidden><h2>Custom order requests</h2><div data-records="customOrders"></div></div><div data-panel="appointments" hidden><h2>Appointment requests</h2><div data-records="appointments"></div></div><div data-panel="partnerships" hidden><h2>Partnership enquiries</h2><div data-records="partnerships"></div></div><div data-panel="customerEnquiries" hidden><h2>Customer enquiries</h2><div data-records="customerEnquiries"></div></div>
-</div></section>
+<div data-panel="products" hidden>
+<form class="admin-form" data-product-form>
+<h2 data-form-title>Add product</h2>
+<div class="form-grid">
+<div class="field"><label for="name">Product name</label><input id="name" name="name" type="text" required></div>
+<div class="field"><label for="category">Category</label><select id="category" name="category" required></select></div>
+<div class="field"><label for="price">Price in naira (optional)</label><input id="price" name="price" type="number" min="0" step="any"></div>
+<div class="field"><label for="sizes">Sizes, separated by commas (optional)</label><input id="sizes" name="sizes" type="text"></div>
+<div class="field"><label for="colours">Colours as Name:#hex, separated by commas (optional)</label><input id="colours" name="colours" type="text"></div>
+<div class="field"><label for="availability">Availability</label><select id="availability" name="availability" required><option value="in-stock">In stock</option><option value="out-of-stock">Out of stock</option></select></div>
+<div class="field"><label for="fulfilment">Ready-made or made to order</label><select id="fulfilment" name="fulfilment" required><option value="ready-made">Ready-made</option><option value="made-to-order">Made to order</option></select></div>
+<div class="field"><label for="images">Image paths, separated by commas</label><input id="images" name="images" type="text" required></div>
+</div>
+<div class="field"><label for="description">Description</label><textarea id="description" name="description" required></textarea></div>
+<label class="check"><input type="checkbox" id="featured" name="featured"><span>Feature on the homepage</span></label>
+<div class="actions"><button class="button button--gold" type="submit">Save product</button><button class="button button--outline" type="button" data-cancel-edit hidden>Cancel edit</button></div>
+</form>
+<div class="actions" style="margin-bottom:2rem"><button class="button button--outline" type="button" data-export>Copy catalogue data</button><button class="button button--outline" type="button" data-restore>Restore sample products</button></div>
+<h2>Catalogue</h2>
+<div data-product-table></div>
+</div>
+<div data-panel="productEnquiries" hidden><h2>Order enquiries</h2><div data-records="productEnquiries"></div></div>
+<div data-panel="customOrders" hidden><h2>Custom order requests</h2><div data-records="customOrders"></div></div>
+<div data-panel="appointments" hidden><h2>Appointment requests</h2><div data-records="appointments"></div></div>
+<div data-panel="partnerships" hidden><h2>Partnership enquiries</h2><div data-records="partnerships"></div></div>
+<div data-panel="customerEnquiries" hidden><h2>Customer enquiries</h2><div data-records="customerEnquiries"></div></div>
+</div>
+</section>
 </main>
 <div data-site-footer></div>
 <script src="assets/js/config.js" defer></script>

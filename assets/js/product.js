@@ -1,7 +1,7 @@
 (function () {
   const root = document.querySelector("[data-product]");
   if (!root) return;
-  const { api, escapeHtml, formatPrice, showToast, productCardHtml, categoryName, buildOrderMessage, openWhatsApp } = window.Bold;
+  const { api, escapeHtml, formatPrice, showToast, productCardHtml, categoryName, buildOrderMessage, openWhatsApp, observeReveals } = window.Bold;
   const relatedSection = document.querySelector("[data-related-section]");
   const relatedGrid = document.querySelector("[data-related]");
   const id = new URLSearchParams(window.location.search).get("id");
@@ -33,18 +33,17 @@
     root.innerHTML =
       '<div class="gallery"><div class="gallery__main"><img data-main-image src="' + escapeHtml(product.images[0] || "") + '" alt="' + escapeHtml(product.name) + '" width="900" height="1200"></div>' + thumbs + '</div>' +
       '<div class="detail__info">' +
-      '<p>' + escapeHtml(categoryName(product.category)) + '</p>' +
+      '<p class="detail__kicker">' + escapeHtml(categoryName(product.category)) + '</p>' +
       '<h1 class="product-title">' + escapeHtml(product.name) + '</h1>' +
       '<p class="product-price">' + formatPrice(product.price) + '</p>' +
-      '<p>' + (madeToOrder ? '<span class="badge badge--custom">Made to order</span>' : '<span class="badge badge--ready">Ready-made</span>') + ' ' +
-      (available ? '<span class="badge badge--ready">Available</span>' : '<span class="badge badge--out">Out of stock</span>') + '</p>' +
+      '<p class="detail__status-line">' + (madeToOrder ? 'Made to order' : 'Ready-made') + ' &middot; ' + (available ? 'Available' : 'Out of stock') + '</p>' +
       '<p>' + escapeHtml(product.description) + '</p>' +
-      (madeToOrder ? '<p class="form-note">Made to order. Confirm timing with BOLD before you pay.</p>' : "") +
+      (madeToOrder ? '<p class="form-note">Crafted to your measurements. Confirm atelier timing with BOLD before payment.</p>' : "") +
       group("Size", pressedButtons(product.sizes, "size", (size) => size)) +
       group("Colour", colourButtons(product.colours)) +
       '<fieldset class="option-group"><legend>Quantity</legend><div class="quantity"><button class="option" type="button" data-step="-1" aria-label="Decrease quantity">-</button><input id="quantity" type="number" min="1" max="20" value="1" aria-label="Quantity"><button class="option" type="button" data-step="1" aria-label="Increase quantity">+</button></div></fieldset>' +
-      '<div class="actions"><button class="button" type="button" data-order' + (available ? "" : " disabled") + '>Order on WhatsApp</button><button class="button button--outline" type="button" data-enquire>Save enquiry</button></div>' +
-      '<p class="form-note">Saved enquiries stay in this browser only. They are not sent to BOLD.</p></div>';
+      '<div class="actions"><button class="button button--gold" type="button" data-order' + (available ? "" : " disabled") + '>Order on WhatsApp</button><button class="button button--outline" type="button" data-enquire>Save enquiry</button></div>' +
+      '<p class="form-note">Saved enquiries remain in this browser and appear in your Enquiries drawer.</p></div>';
     selection.size = product.sizes[0] || "";
     selection.colour = product.colours[0] ? product.colours[0].name : "";
     selection.quantity = 1;
@@ -77,7 +76,7 @@
     else if (target.hasAttribute("data-enquire")) {
       const details = orderDetails();
       await api.submitRecord("enquiries", { type: "product", product: current.name, price: formatPrice(current.price), size: details.size, colour: details.colour, quantity: String(details.quantity) });
-      showToast("Enquiry saved in this browser.");
+      showToast("Enquiry saved in your enquiries drawer.");
     }
   });
 
@@ -88,7 +87,7 @@
   api.getProduct(id).then(async (product) => {
     if (!product) {
       document.title = "Product not found | BOLD";
-      root.innerHTML = '<div class="empty-state"><h1 class="product-title">Product not found</h1><p>This product may have been removed.</p><a class="button" href="shop.html">Browse the shop</a></div>';
+      root.innerHTML = '<div class="empty-state"><h1 class="product-title">Product not found</h1><p>This garment may have been removed.</p><a class="button button--gold" href="shop.html">Browse the collection</a></div>';
       return;
     }
     current = product;
@@ -98,6 +97,7 @@
     if (related.length) {
       relatedGrid.innerHTML = related.map((item) => productCardHtml(item)).join("");
       relatedSection.hidden = false;
+      observeReveals(relatedGrid);
     }
   });
 })();

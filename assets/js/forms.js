@@ -77,7 +77,7 @@
       '<p>Your details passed the checks and were saved in this browser only. They have not been sent to BOLD, because this website has no server yet.</p>' +
       '<p>To reach BOLD now, send this request on WhatsApp.</p>' +
       (needsAppointment ? '<p><a href="appointments.html">Book your measurement appointment</a></p>' : "") +
-      '<div class="actions"><button class="button" type="button" data-send>Send on WhatsApp</button><a class="button button--outline" href="index.html">Back to home</a></div>';
+      '<div class="actions"><button class="button button--gold" type="button" data-send>Send on WhatsApp</button><a class="button button--outline" href="index.html">Back to home</a></div>';
   }
 
   function handle(form) {

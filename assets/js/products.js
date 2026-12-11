@@ -7,6 +7,38 @@ window.BOLD_CATEGORIES = [
 
 window.BOLD_PRODUCTS = [
   {
+    id: "Kaftan",
+    name: "Kaftan Native",
+    category: "other-african-fashion",
+    price: 215000,
+    description: "Structured heritage-weave tailored jacket combining caramel and dark chocolate motifs with hand-piped espresso lapels and gold frog clasp detailing.",
+    sizes: ["M", "L", "XL"],
+    colours: [
+      { name: "Caramel Gold", hex: "#9C6B3B" },
+      { name: "Dark Chocolate", hex: "#261710" }
+    ],
+    availability: "made-to-order",
+    fulfilment: "made-to-order",
+    images: ["src/assets/images/IMG-20261209-WA0005.jpg"],
+    featured: true
+  },
+  {
+    id: "Native",
+    name: "Native Wear",
+    category: "other-african-fashion",
+    price: 20000,
+    description: "Structured heritage-weave tailored jacket combining caramel and dark chocolate motifs with hand-piped espresso lapels and gold frog clasp detailing.",
+    sizes: ["M", "L", "XL"],
+    colours: [
+      { name: "Caramel Gold", hex: "#9C6B3B" },
+      { name: "Dark Chocolate", hex: "#261710" }
+    ],
+    availability: "made-to-order",
+    fulfilment: "made-to-order",
+    images: ["src/assets/images/IMG-20261209-WA0007.jpg"],
+    featured: true
+  },
+  {
     id: "zaria-senator-set",
     name: "Zaria Embroidered Senator Set",
     category: "native-mens-wear",

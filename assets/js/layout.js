@@ -2,10 +2,7 @@
   const config = window.BOLD_CONFIG;
   const shopLinks = [
     ["shop.html", "All Collections"],
-    ["shop.html?category=native-mens-wear", "Native Men's Wear"],
-    ["shop.html?category=jalabia", "Jalabia"],
-    ["shop.html?category=coverall", "Coverall"],
-    ["shop.html?category=other-african-fashion", "Other African Fashion"]
+    ["shop.html?category=embroidered-natives", "Embroidered Natives (Kaftans)"]
   ];
   const atelierLinks = [
     ["custom-orders.html", "Custom Orders"],
@@ -50,7 +47,7 @@
             '<li class="nav__item"><a class="nav__link" href="contact.html">Contact</a></li>' +
           '</ul>' +
           '<div class="nav__mobile-foot">' +
-            '<p>' + config.slogan + ' African menswear &amp; bespoke tailoring.</p>' +
+            '<p>' + config.slogan + ' Unisex African fashion &amp; bespoke tailoring.</p>' +
             '<div class="actions"><a class="button button--gold" href="appointments.html">Book Fitting</a><a class="button button--ghost" href="#" data-whatsapp>WhatsApp</a></div>' +
           '</div>' +
         '</nav>' +
@@ -66,7 +63,7 @@
       '<div class="wrap">' +
         '<form class="search-bar__form" data-header-search-form>' +
           '<label class="visually-hidden" for="header-search-input">Search BOLD collection</label>' +
-          '<input class="search-bar__input" id="header-search-input" type="search" name="q" placeholder="Search native wear, jalabia, coverall..." autocomplete="off">' +
+          '<input class="search-bar__input" id="header-search-input" type="search" name="q" placeholder="Search embroidered natives, kaftans..." autocomplete="off">' +
           '<button class="button button--gold button--small" type="submit">Search</button>' +
           '<button class="button button--ghost button--small" type="button" data-search-close>Close</button>' +
         '</form>' +
@@ -80,7 +77,7 @@
   const footer =
     '<footer class="site-footer">' +
       '<div class="wrap site-footer__grid">' +
-        '<div><span class="logo__mark">BOLD</span><p>' + config.slogan + '</p><p>African menswear, tailored native sets, jalabia, coveralls and bespoke garments crafted for distinction.</p></div>' +
+        '<div><span class="logo__mark">BOLD</span><p>' + config.slogan + '</p><p>Unisex African fashion house starting with embroidered natives (kaftans) and custom-made garments crafted for distinction.</p></div>' +
         '<div><h2 class="footer-title">Explore</h2><ul class="footer-list">' +
           footerExplore.map((page) => '<li><a href="' + page[0] + '">' + page[1] + '</a></li>').join("") +
         '</ul></div>' +
@@ -91,7 +88,11 @@
           social +
         '</ul></div>' +
       '</div>' +
-      '<div class="wrap footer-base"><p>&copy; ' + new Date().getFullYear() + ' BOLD. Wear Your Colour.</p><a href="admin.html">Admin Console</a></div>' +
+      '<div class="wrap footer-base">' +
+        '<p>&copy; ' + new Date().getFullYear() + ' BOLD. Wear Your Colour.</p>' +
+        '<p class="footer-credit">Proudly made and developed by <a href="https://drexxora.name.ng" target="_blank" rel="noopener noreferrer">Drexora</a></p>' +
+        '<a href="admin.html">Admin Console</a>' +
+      '</div>' +
     '</footer>' +
     '<div class="modal-backdrop" data-quick-view aria-hidden="true">' +
       '<div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="quick-view-title">' +

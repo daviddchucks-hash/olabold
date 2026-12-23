@@ -22,7 +22,7 @@
 
   const api = {
     async listProducts() {
-      return storage.read("products", window.BOLD_PRODUCTS);
+      return storage.read("products_v2", window.BOLD_PRODUCTS);
     },
     async getProduct(id) {
       const products = await api.listProducts();
@@ -36,7 +36,7 @@
         .slice(0, limit);
     },
     async saveProducts(products) {
-      return storage.write("products", products);
+      return storage.write("products_v2", products);
     },
     async submitRecord(collection, record) {
       const records = storage.read(collection, []);

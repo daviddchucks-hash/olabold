@@ -210,8 +210,9 @@ body.has-hero .logo__mark { color: var(--gold-champagne); }
   justify-content: center;
   width: 2.65rem;
   height: 2.65rem;
-  border: 1px solid rgba(138, 98, 56, 0.28);
-  background: transparent;
+  border: 1.5px solid rgba(138, 98, 56, 0.42);
+  border-radius: 50%;
+  background: rgba(241, 232, 216, 0.35);
   color: inherit;
   cursor: pointer;
   padding: 0;
@@ -253,6 +254,7 @@ body.has-hero .icon-btn {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  border-radius: 999px;
 }
 .icon-btn__count[hidden] { display: none; }
 
@@ -264,11 +266,12 @@ body.has-hero .icon-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: transparent;
-  border: 1px solid rgba(138, 98, 56, 0.4);
+  background: rgba(241, 232, 216, 0.35);
+  border: 1.5px solid rgba(138, 98, 56, 0.5);
+  border-radius: 999px;
   color: inherit;
   min-height: 2.65rem;
-  padding: 0 0.9rem;
+  padding: 0 1.15rem;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
@@ -277,10 +280,11 @@ body.has-hero .icon-btn {
   cursor: pointer;
   overflow: hidden;
   position: relative;
-  transition: border-color 0.22s var(--ease), color 0.22s var(--ease);
+  transition: border-color 0.22s var(--ease), color 0.22s var(--ease), background 0.22s var(--ease);
 }
 body.has-hero .nav-toggle {
-  border-color: rgba(223, 195, 140, 0.45);
+  background: rgba(20, 13, 9, 0.45);
+  border-color: rgba(223, 195, 140, 0.55);
   color: var(--ivory);
 }
 .nav-toggle:hover {
@@ -447,9 +451,10 @@ body.has-hero .nav-toggle {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 3.1rem;
-  padding: 0.82rem 1.9rem;
-  border: 1px solid var(--espresso-deep);
+  min-height: 3.2rem;
+  padding: 0.85rem 2.2rem;
+  border: 2px solid var(--espresso-deep);
+  border-radius: 999px;
   background: var(--espresso-deep);
   color: var(--gold-pale);
   font: inherit;
@@ -460,13 +465,14 @@ body.has-hero .nav-toggle {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(20, 13, 9, 0.14);
   transition: transform 0.22s var(--ease), background 0.28s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.28s var(--ease);
 }
 .button::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(239, 224, 190, 0.2) 50%, transparent 75%);
+  background: linear-gradient(110deg, transparent 25%, rgba(239, 224, 190, 0.24) 50%, transparent 75%);
   transform: translateX(-110%);
   transition: transform 0.55s var(--ease);
   pointer-events: none;
@@ -479,36 +485,40 @@ body.has-hero .nav-toggle {
   border-color: var(--gold-metallic);
   color: var(--ivory);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(20, 13, 9, 0.2);
+  box-shadow: 0 12px 26px rgba(20, 13, 9, 0.22);
 }
 .button:active {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 .button--gold {
   background: var(--grad-gold);
-  border-color: var(--gold-champagne);
+  border-color: transparent;
   color: var(--espresso-deep);
+  box-shadow: 0 8px 22px rgba(198, 159, 89, 0.3);
 }
 .button--gold:hover {
   background: linear-gradient(135deg, #C69F59 0%, #EFE0BE 50%, #B28642 100%);
-  border-color: var(--gold-pale);
+  border-color: transparent;
   color: var(--espresso-deep);
-  box-shadow: 0 12px 28px rgba(198, 159, 89, 0.28);
+  box-shadow: 0 14px 30px rgba(198, 159, 89, 0.4);
 }
 .button--outline {
-  background: transparent;
-  color: var(--ink-brown);
-  border-color: var(--bronze);
+  background: rgba(241, 232, 216, 0.5);
+  color: var(--espresso-deep);
+  border: 2px solid var(--bronze);
+  box-shadow: none;
 }
 .button--outline:hover {
   background: var(--espresso-deep);
   border-color: var(--espresso-deep);
   color: var(--gold-champagne);
+  box-shadow: 0 10px 22px rgba(20, 13, 9, 0.16);
 }
 .button--light {
   background: var(--ivory);
   color: var(--espresso-deep);
   border-color: var(--ivory);
+  box-shadow: 0 8px 20px rgba(20, 13, 9, 0.18);
 }
 .button--light:hover {
   background: var(--gold-champagne);
@@ -516,19 +526,20 @@ body.has-hero .nav-toggle {
   color: var(--espresso-deep);
 }
 .button--ghost {
-  background: rgba(20, 13, 9, 0.35);
+  background: rgba(20, 13, 9, 0.55);
   color: var(--ivory);
-  border-color: rgba(223, 195, 140, 0.55);
-  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(223, 195, 140, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(10, 6, 4, 0.22);
 }
 .button--ghost:hover {
-  background: rgba(198, 159, 89, 0.16);
+  background: rgba(198, 159, 89, 0.24);
   color: var(--gold-pale);
   border-color: var(--gold-champagne);
 }
 .button--small {
-  min-height: 2.35rem;
-  padding: 0.4rem 1rem;
+  min-height: 2.45rem;
+  padding: 0.45rem 1.35rem;
   font-size: 0.78rem;
 }
 .button[disabled] {
@@ -1015,9 +1026,10 @@ body.has-hero .nav-toggle {
   position: relative;
   overflow: hidden;
   min-height: 2.75rem;
-  padding: 0.55rem 1.2rem;
-  border: 1px solid rgba(138, 98, 56, 0.4);
-  background: transparent;
+  padding: 0.55rem 1.35rem;
+  border: 1.5px solid rgba(138, 98, 56, 0.48);
+  border-radius: 999px;
+  background: rgba(241, 232, 216, 0.38);
   color: var(--ink-brown);
   font: inherit;
   font-size: 0.85rem;
@@ -1102,8 +1114,9 @@ body.has-hero .nav-toggle {
   overflow: hidden;
   min-width: 3.1rem;
   min-height: 3rem;
-  padding: 0.5rem 1.05rem;
-  border: 1px solid rgba(138, 98, 56, 0.35);
+  padding: 0.5rem 1.2rem;
+  border: 1.5px solid rgba(138, 98, 56, 0.42);
+  border-radius: 999px;
   background: #fff;
   color: var(--ink-brown);
   font: inherit;
@@ -1125,11 +1138,13 @@ body.has-hero .nav-toggle {
   border: 1px solid rgba(27, 18, 13, 0.3);
 }
 .quantity { display: inline-flex; align-items: center; }
+.quantity .option:first-child { border-radius: 999px 0 0 999px; }
+.quantity .option:last-child { border-radius: 0 999px 999px 0; }
 .quantity input {
   width: 4.2rem;
   min-height: 3rem;
   text-align: center;
-  border: 1px solid rgba(138, 98, 56, 0.35);
+  border: 1.5px solid rgba(138, 98, 56, 0.42);
   border-inline: 0;
   font: inherit;
   font-variant-numeric: tabular-nums;
@@ -1302,6 +1317,14 @@ body.has-hero .nav-toggle {
   font-size: 0.85rem;
 }
 .footer-base p { margin: 0; }
+.footer-credit a {
+  color: var(--gold-champagne);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-credit a:hover {
+  color: var(--gold-pale);
+}
 
 .modal-backdrop,
 .drawer-backdrop {
@@ -1349,13 +1372,14 @@ body.has-hero .nav-toggle {
   z-index: 5;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid rgba(138, 98, 56, 0.35);
+  border: 1.5px solid rgba(138, 98, 56, 0.45);
+  border-radius: 50%;
   background: var(--ivory);
   color: var(--ink-brown);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .modal-close:hover { border-color: var(--gold-metallic); color: var(--bronze); }
 .modal-media {

@@ -32,19 +32,74 @@
 <section class="section">
 <div class="wrap split" style="align-items:start">
 <div class="form-shell">
-<form data-form="appointments" novalidate>
-<div class="form-grid">
-<div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
-<div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
-<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="service">Service</label><select id="service" name="service" required><option value="">Choose one</option><option>Measurement appointment</option><option>Design consultation</option><option>Fitting appointment</option><option>Tailoring consultation</option><option>Alteration service</option></select></div>
-<div class="field"><label for="location">Preferred location</label><select id="location" name="location" required><option value="">Choose one</option><option>Sample location (edit this list)</option></select></div>
-<div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
-<div class="field"><label for="time">Preferred time</label><input id="time" name="time" type="time" required></div>
-</div>
-<div class="field"><label for="details">Additional information (optional)</label><textarea id="details" name="details"></textarea></div>
-<button class="button button--gold" type="submit">Review my request</button>
-</form>
+  <!--
+    ============================================================
+    APPOINTMENTS FORM
+    Add your form ID attribute to the <form> tag below:
+    data-handles-form="YOUR_FORM_ID"
+    ============================================================
+  -->
+  <script src="https://mainhandles.onrender.com/forms.js?websiteId=-PAAL_9sVdqRHGOJxJiq"></script>
+
+  <form
+    data-form="appointments"
+    novalidate
+  >
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel">
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Choose one</option>
+          <option>Measurement appointment</option>
+          <option>Design consultation</option>
+          <option>Fitting appointment</option>
+          <option>Tailoring consultation</option>
+          <option>Alteration service</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="location">Preferred location</label>
+        <select id="location" name="location" required>
+          <option value="">Choose one</option>
+          <!-- Edit or add your locations below -->
+          <option>Sample location (edit this list)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="date">Preferred date</label>
+        <input id="date" name="date" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="time">Preferred time</label>
+        <input id="time" name="time" type="time" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="details">Additional information (optional)</label>
+      <textarea id="details" name="details"></textarea>
+    </div>
+
+    <button class="button button--gold" type="submit">Book appointment</button>
+  </form>
 </div>
 <figure class="photo-frame" data-reveal><img src="src/assets/images/bespoke_tailoring_studio_1796765896317.jpg" alt="Master African tailor working on champagne gold garment in the atelier" width="900" height="1200" loading="lazy"></figure>
 </div>

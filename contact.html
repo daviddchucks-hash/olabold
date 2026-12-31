@@ -42,17 +42,49 @@
 <p>Visit us: see the <a href="locations.html" style="color:var(--gold-champagne)">locations page</a>.</p>
 </div>
 <div>
-    <script src="https://mainhandles.onrender.com/forms.js?websiteId=-PAAL_9sVdqRHGOJxJiq"></script>
-<form data-form="contact" novalidate  data-handles-form="-PAAQDYVjf5zqm3C2qFo">
-<div class="form-grid">
-<div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
-<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-<div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required></div>
-</div>
-<div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
-<button class="button button--gold" type="submit">Review my message</button>
-</form>
+  <!--
+    ============================================================
+    CONTACT FORM
+    External form collector script + form ID are attached below.
+    To change the connected form, update data-handles-form="...".
+    ============================================================
+  -->
+  <script src="https://mainhandles.onrender.com/forms.js?websiteId=-PAAL_9sVdqRHGOJxJiq"></script>
+
+  <form
+    data-form="contact"
+    data-handles-form="-PAAQDYVjf5zqm3C2qFo"
+    novalidate
+  >
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+      </div>
+
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
+    </div>
+
+    <button class="button button--gold" type="submit">Send message</button>
+  </form>
 </div>
 </div>
 </section>

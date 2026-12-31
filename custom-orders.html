@@ -38,17 +38,120 @@
 </section>
 <section class="section">
 <div class="wrap form-shell">
-<form data-form="custom-orders" novalidate>
-<fieldset class="form-fieldset"><legend>Your details</legend><div class="form-grid"><div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name"></div><div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div></div></fieldset>
-<fieldset class="form-fieldset"><legend>Your garment</legend><div class="form-grid"><div class="field"><label for="garmentType">Garment type</label><select id="garmentType" name="garmentType" required><option value="">Choose one</option><option>Embroidered native (kaftan)</option><option>Custom embroidered kaftan set</option></select></div><div class="field"><label for="fabric">Fabric preference (optional)</label><input id="fabric" name="fabric" type="text"></div><div class="field"><label for="colour">Colour preference (optional)</label><input id="colour" name="colour" type="text"></div></div><div class="field"><label for="design">Preferred design</label><textarea id="design" name="design" required></textarea></div></fieldset>
-<label class="check"><input type="checkbox" id="needsAppointment" name="needsAppointment"><span>I do not have my measurements. I want a measurement appointment.</span></label>
-<fieldset class="form-fieldset" data-measurements><legend>Measurements in centimetres</legend><div class="form-grid"><div class="field"><label for="chest">Chest (optional)</label><input id="chest" name="chest" type="text" inputmode="decimal"></div><div class="field"><label for="waist">Waist (optional)</label><input id="waist" name="waist" type="text" inputmode="decimal"></div><div class="field"><label for="shoulder">Shoulder (optional)</label><input id="shoulder" name="shoulder" type="text" inputmode="decimal"></div><div class="field"><label for="sleeve">Sleeve length (optional)</label><input id="sleeve" name="sleeve" type="text" inputmode="decimal"></div><div class="field"><label for="garmentLength">Garment length (optional)</label><input id="garmentLength" name="garmentLength" type="text" inputmode="decimal"></div></div></fieldset>
-<div class="field"><label for="instructions">Additional instructions (optional)</label><textarea id="instructions" name="instructions"></textarea></div>
-<div class="field"><label for="references">Reference images (optional)</label><input id="references" name="references" type="file" accept="image/*" multiple></div>
-<p class="form-note">Image files cannot be stored in this demo. Only the file names are kept. Send the images on WhatsApp after you confirm.</p>
-<button class="button button--gold" type="submit">Review my request</button>
-<p class="form-note" style="margin-top:1rem">Ypur Request Has Been Recieved</p>
-</form>
+  <!--
+    ============================================================
+    CUSTOM ORDERS FORM
+    Add your form ID attribute to the <form> tag below:
+    data-handles-form="YOUR_FORM_ID"
+    ============================================================
+  -->
+  <script src="https://mainhandles.onrender.com/forms.js?websiteId=-PAAL_9sVdqRHGOJxJiq"></script>
+
+  <form
+    data-form="custom-orders"
+    novalidate
+  >
+    <!-- Customer Details -->
+    <fieldset class="form-fieldset">
+      <legend>Your details</legend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel">
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Garment Selection -->
+    <fieldset class="form-fieldset">
+      <legend>Your garment</legend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="garmentType">Garment type</label>
+          <select id="garmentType" name="garmentType" required>
+            <option value="">Choose one</option>
+            <option>Embroidered native (kaftan)</option>
+            <option>Custom embroidered kaftan set</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fabric">Fabric preference (optional)</label>
+          <input id="fabric" name="fabric" type="text">
+        </div>
+
+        <div class="field">
+          <label for="colour">Colour preference (optional)</label>
+          <input id="colour" name="colour" type="text">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="design">Preferred design</label>
+        <textarea id="design" name="design" required></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Measurement Appointment Option -->
+    <label class="check">
+      <input type="checkbox" id="needsAppointment" name="needsAppointment">
+      <span>I do not have my measurements. I want a measurement appointment.</span>
+    </label>
+
+    <!-- Measurements (hidden when appointment checkbox is checked) -->
+    <fieldset class="form-fieldset" data-measurements>
+      <legend>Measurements in centimetres</legend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="chest">Chest (optional)</label>
+          <input id="chest" name="chest" type="text" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="waist">Waist (optional)</label>
+          <input id="waist" name="waist" type="text" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="shoulder">Shoulder (optional)</label>
+          <input id="shoulder" name="shoulder" type="text" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="sleeve">Sleeve length (optional)</label>
+          <input id="sleeve" name="sleeve" type="text" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="garmentLength">Garment length (optional)</label>
+          <input id="garmentLength" name="garmentLength" type="text" inputmode="decimal">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Notes & Reference Images -->
+    <div class="field">
+      <label for="instructions">Additional instructions (optional)</label>
+      <textarea id="instructions" name="instructions"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="references">Reference images (optional)</label>
+      <input id="references" name="references" type="file" accept="image/*" multiple>
+    </div>
+
+    <button class="button button--gold" type="submit">Submit request</button>
+  </form>
 </div>
 </section>
 </main>

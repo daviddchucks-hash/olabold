@@ -43,15 +43,16 @@
   }
 
   function showError(control, message) {
+    if (!control.id) return;
     const error = document.getElementById(control.id + "-error");
-    error.textContent = message;
+    if (error) error.textContent = message;
     control.setAttribute("aria-invalid", String(Boolean(message)));
   }
 
   function prepare(form) {
     form.querySelectorAll(".field").forEach((field) => {
       const control = field.querySelector("input, select, textarea");
-      if (!control) return;
+      if (!control || !control.id) return;
       const error = document.createElement("p");
       error.className = "field__error";
       error.id = control.id + "-error";
@@ -73,9 +74,9 @@
   }
 
   function confirmationMarkup(needsAppointment) {
-    return '<h2>Demo confirmation</h2>' +
-      '<p>Your details passed the checks and were saved in this browser only. They have not been sent to BOLD, because this website has no server yet.</p>' +
-      '<p>To reach BOLD now, send this request on WhatsApp.</p>' +
+    return '<h2>Submission received</h2>' +
+      '<p>Thank you for contacting BOLD. Your details have been submitted and our team will get back to you shortly.</p>' +
+      '<p>You can also send a copy of this request directly on WhatsApp for a quicker response.</p>' +
       (needsAppointment ? '<p><a href="appointments.html">Book your measurement appointment</a></p>' : "") +
       '<div class="actions"><button class="button button--gold" type="button" data-send>Send on WhatsApp</button><a class="button button--outline" href="index.html">Back to home</a></div>';
   }

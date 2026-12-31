@@ -62,7 +62,8 @@
   }
 
   function buildWhatsAppLink(lines) {
-    return "https://wa.me/" + config.whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n"));
+    const digits = String(config.whatsappNumber || "").replace(/[^\d]/g, "");
+    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(lines.join("\n"));
   }
 
   function buildOrderMessage({ product, size, colour, quantity }) {
@@ -128,12 +129,13 @@
   }
 
   function whatsappReady() {
-    return !/x/i.test(config.whatsappNumber);
+    const digits = String(config.whatsappNumber || "").replace(/[^\d]/g, "");
+    return digits.length >= 7 && !/x/i.test(config.whatsappNumber);
   }
 
   function openWhatsApp(url) {
     if (!whatsappReady()) {
-      showToast("The WhatsApp number is not set yet. Edit assets/js/config.js.");
+      showToast("WhatsApp concierge is temporarily unavailable. Please try again shortly.");
       return;
     }
     window.open(url, "_blank", "noopener");
@@ -468,7 +470,7 @@
       link.addEventListener("click", (event) => {
         if (!whatsappReady()) {
           event.preventDefault();
-          showToast("The WhatsApp number is not set yet. Edit assets/js/config.js.");
+          showToast("WhatsApp concierge is temporarily unavailable. Please try again shortly.");
         }
       });
     });

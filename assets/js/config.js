@@ -5,8 +5,6 @@ window.BOLD_CONFIG = Object.freeze({
   whatsappNumber: "+234 9160977996",
   phone: "+234 9160977996",
   email: "emmanuelborire@gmail.com",
-  social: {
-    instagram: "https://instagram.com/your-handle-here",
-  },
+  social: {},
   storagePrefix: "bold."
 });

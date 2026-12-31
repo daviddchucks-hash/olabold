@@ -175,7 +175,7 @@
         showToast("Copy failed. Your browser blocked clipboard access.");
       }
     } else if (target.hasAttribute("data-restore")) {
-      if (!window.confirm("Replace the catalogue in this browser with the sample products?")) return;
+      if (!window.confirm("Replace the current catalogue with the default products?")) return;
       await api.saveProducts(window.BOLD_PRODUCTS);
       await refresh();
     }

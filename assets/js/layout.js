@@ -55,7 +55,7 @@
           '<button class="icon-btn" type="button" data-search-toggle aria-expanded="false" aria-controls="site-search" aria-label="Search collection">' + searchSvg + '</button>' +
           '<button class="icon-btn" type="button" data-bag-toggle aria-expanded="false" aria-controls="bag-drawer" aria-label="Saved enquiries">' + bagSvg + '<span class="icon-btn__count" data-bag-count hidden>0</span></button>' +
           '<a class="button button--gold button--small header-cta" href="appointments.html">Book Fitting</a>' +
-          '<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__lines" aria-hidden="true"><i></i><i></i></span><span>Menu</span></button>' +
+          '<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu"><span class="nav-toggle__lines" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__label">Menu</span></button>' +
         '</div>' +
       '</div>' +
     '</header>' +
@@ -91,7 +91,6 @@
       '<div class="wrap footer-base">' +
         '<p>&copy; ' + new Date().getFullYear() + ' BOLD. Wear Your Colour.</p>' +
         '<p class="footer-credit">Proudly made and developed by <a href="https://drexxora.name.ng" target="_blank" rel="noopener noreferrer">Drexora</a></p>' +
-        '<a href="admin.html">Admin Console</a>' +
       '</div>' +
     '</footer>' +
     '<div class="modal-backdrop" data-quick-view aria-hidden="true">' +

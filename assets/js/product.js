@@ -43,7 +43,7 @@
       group("Colour", colourButtons(product.colours)) +
       '<fieldset class="option-group"><legend>Quantity</legend><div class="quantity"><button class="option" type="button" data-step="-1" aria-label="Decrease quantity">-</button><input id="quantity" type="number" min="1" max="20" value="1" aria-label="Quantity"><button class="option" type="button" data-step="1" aria-label="Increase quantity">+</button></div></fieldset>' +
       '<div class="actions"><button class="button button--gold" type="button" data-order' + (available ? "" : " disabled") + '>Order on WhatsApp</button><button class="button button--outline" type="button" data-enquire>Save enquiry</button></div>' +
-      '<p class="form-note">Saved enquiries remain in this browser and appear in your Enquiries drawer.</p></div>';
+      '<p class="form-note">Save pieces to compare or revisit them anytime in your Enquiries drawer.</p></div>';
     selection.size = product.sizes[0] || "";
     selection.colour = product.colours[0] ? product.colours[0].name : "";
     selection.quantity = 1;

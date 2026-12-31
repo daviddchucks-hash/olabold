@@ -174,7 +174,14 @@
       toggle.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("is-open", open);
       document.body.classList.toggle("nav-locked", open);
+      document.body.classList.toggle("nav-menu-open", open);
     };
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1056 && nav.classList.contains("is-open")) {
+        setOpen(false);
+      }
+    }, { passive: true });
 
     toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
 

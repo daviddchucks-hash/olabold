@@ -157,32 +157,62 @@ p { margin: 0 0 var(--space-2); max-width: 62ch; }
   top: 0;
   z-index: 80;
   padding-top: var(--safe-top);
+  color: var(--ink-brown);
+  border-bottom: 1px solid rgba(138, 98, 56, 0.22);
+  transition: border-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(250, 246, 238, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: var(--ink-brown);
-  border-bottom: 1px solid rgba(138, 98, 56, 0.22);
-  transition: background 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: background 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
 }
 body.has-hero .site-header {
   position: fixed;
+  top: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(180deg, rgba(20, 13, 9, 0.82) 0%, rgba(20, 13, 9, 0.36) 72%, rgba(20, 13, 9, 0) 100%);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   color: var(--ivory);
   border-bottom-color: rgba(223, 195, 140, 0.16);
 }
+body.has-hero .site-header::before {
+  background: linear-gradient(180deg, rgba(20, 13, 9, 0.82) 0%, rgba(20, 13, 9, 0.36) 72%, rgba(20, 13, 9, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 body.has-hero .site-header.is-scrolled {
-  background: rgba(20, 13, 9, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom-color: rgba(198, 159, 89, 0.32);
   box-shadow: 0 12px 32px rgba(10, 6, 4, 0.32);
 }
+body.has-hero .site-header.is-scrolled::before {
+  background: rgba(20, 13, 9, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 .site-header.is-scrolled {
   box-shadow: 0 10px 28px rgba(27, 18, 13, 0.08);
+}
+body.nav-menu-open .site-header {
+  color: var(--ivory);
+  border-bottom-color: rgba(223, 195, 140, 0.2);
+}
+body.nav-menu-open .site-header::before {
+  background: var(--espresso-deep);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body.nav-menu-open .logo__mark {
+  color: var(--gold-champagne);
+}
+body.nav-menu-open .icon-btn,
+body.nav-menu-open .nav-toggle {
+  background: rgba(250, 246, 238, 0.06);
+  border-color: rgba(223, 195, 140, 0.42);
+  color: var(--ivory);
 }
 
 .site-header__bar {
@@ -332,8 +362,6 @@ body.has-hero .nav-toggle {
   right: 0;
   bottom: 0;
   left: 0;
-  height: calc(100vh - var(--header-total));
-  height: calc(100dvh - var(--header-total));
   background: var(--grad-espresso);
   color: var(--ivory);
   padding: var(--space-3) max(1.5rem, var(--safe-right)) calc(var(--space-5) + var(--safe-bottom)) max(1.5rem, var(--safe-left));
@@ -345,6 +373,7 @@ body.has-hero .nav-toggle {
   overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(-0.75rem);
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0.35s;
   z-index: 75;
@@ -352,6 +381,7 @@ body.has-hero .nav-toggle {
 .nav.is-open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 .nav__list {
@@ -440,12 +470,14 @@ body.has-hero .nav-toggle {
   padding: 1rem 0;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(-0.5rem);
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
 }
 .search-bar.is-open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 .search-bar__form {
@@ -1369,12 +1401,14 @@ body.has-hero .nav-toggle {
   padding: max(0.75rem, var(--safe-top)) max(0.75rem, var(--safe-right)) max(0.75rem, var(--safe-bottom)) max(0.75rem, var(--safe-left));
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: opacity 0.28s var(--ease), visibility 0.28s;
 }
 .modal-backdrop.is-open,
 .drawer-backdrop.is-open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 .drawer-backdrop {
   justify-content: flex-end;

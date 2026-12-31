@@ -61,13 +61,21 @@
   .nav {
     position: static;
     inset: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    height: auto;
+    max-height: none;
     display: block;
     background: none;
     color: inherit;
     padding: 0;
     overflow: visible;
+    overscroll-behavior: auto;
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: none;
   }
   .nav__mobile-foot {
@@ -76,7 +84,7 @@
   .nav__list {
     display: flex;
     align-items: center;
-    gap: 1.85rem;
+    gap: clamp(1.1rem, 1.8vw, 1.85rem);
   }
   .nav__item {
     position: relative;
@@ -255,7 +263,7 @@
   }
 }
 
-@media (max-width: 24.5rem) {
+@media (max-width: 22rem) {
   .wrap {
     width: min(100% - 1.5rem - var(--safe-left) - var(--safe-right), var(--wrap));
   }
